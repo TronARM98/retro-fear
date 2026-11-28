@@ -1,0 +1,33 @@
+name: release
+
+# Al subir un tag como v0.1.0, compila en los tres sistemas y publica el release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # necesario para crear el release
+
+jobs:
+  release:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            bin: demoengine
+            asset: retro-fear-linux
+          - os: windows-latest
+            bin: demoengine.exe
+            asset: retro-fear-windows.exe
+          - os: macos-latest
+            bin: demoengine
+            asset: retro-fear-macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --locked
+      - shell: bash
+        run: cp "target/release/${{ matrix.bin }}" "${{ matrix.asset }}"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.asset }}
