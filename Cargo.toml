@@ -4,6 +4,11 @@ version = "0.1.0"
 edition = "2024"
 license-file = "LICENSE"
 
+# El ejecutable se llama distinto que el paquete.
+[[bin]]
+name = "retrofear"
+path = "src/main.rs"
+
 [dependencies]
 softbuffer = "0.4"
 winit = "0.30"
