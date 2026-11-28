@@ -26,13 +26,13 @@ jobs:
         include:
           - os: ubuntu-latest
             bin: retrofear
-            asset: retro-fear-linux
+            asset: retro-fear-linux.tar.gz
           - os: windows-latest
             bin: retrofear.exe
             asset: retro-fear-windows.exe
           - os: macos-latest
             bin: retrofear
-            asset: retro-fear-macos
+            asset: retro-fear-macos.tar.gz
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -40,9 +40,16 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       # --locked: falla si Cargo.lock no está al día, en vez de cambiarlo.
       - run: cargo build --release --locked
-      - name: Renombrar el ejecutable
+      # En Linux y macOS va dentro de un .tar.gz para que conserve el permiso de
+      # ejecución, que se pierde al descargar el archivo suelto.
+      - name: Empaquetar el ejecutable
         shell: bash
-        run: cp "target/release/${{ matrix.bin }}" "${{ matrix.asset }}"
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            cp "target/release/${{ matrix.bin }}" "${{ matrix.asset }}"
+          else
+            tar -czf "${{ matrix.asset }}" -C target/release "${{ matrix.bin }}"
+          fi
       # Deja el ejecutable descargable desde la página de la ejecución.
       - uses: actions/upload-artifact@v4
         with:
