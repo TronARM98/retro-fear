@@ -1,11 +1,8 @@
 name: build
-
-# Compila el proyecto en los tres sistemas cuando alguien aprueba un pull request.
 on:
-  pull_request_review:
-    types: [submitted]
+  push:
+    branches: [main]
 
-# Si el mismo PR se aprueba de nuevo, se cancela la compilación anterior.
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
@@ -16,8 +13,6 @@ permissions:
 jobs:
   build:
     name: build (${{ matrix.os }})
-    # El evento salta con cualquier revisión; solo interesan las aprobaciones.
-    if: github.event.review.state == 'approved'
     strategy:
       fail-fast: false # si falla un sistema, los otros siguen
       matrix:
