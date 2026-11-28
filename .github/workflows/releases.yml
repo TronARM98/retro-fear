@@ -14,13 +14,13 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            bin: demoengine
+            bin: retrofear
             asset: retro-fear-linux
           - os: windows-latest
-            bin: demoengine.exe
+            bin: retrofear.exe
             asset: retro-fear-windows.exe
           - os: macos-latest
-            bin: demoengine
+            bin: retrofear
             asset: retro-fear-macos
     runs-on: ${{ matrix.os }}
     steps:
