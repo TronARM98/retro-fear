@@ -1,0 +1,13 @@
+[package]
+name = "demoengine"
+version = "0.1.0"
+edition = "2024"
+license-file = "LICENSE"
+
+[dependencies]
+softbuffer = "0.4"
+winit = "0.30"
+
+# El render es por software: sin optimizar va lento incluso en `cargo run`.
+[profile.dev]
+opt-level = 3
